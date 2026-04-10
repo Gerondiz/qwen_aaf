@@ -1,0 +1,46 @@
+# qwen_aaf — конфигурация по умолчанию
+
+aaf:
+  webhook:
+    host: "0.0.0.0"
+    port: 8000
+    secret_env: "WEBHOOK_SECRET"
+
+  layers:
+    layer00:
+      log_level: INFO
+      watchdog_interval: 60
+      fs_whitelist: ["./data", "./config"]
+
+    layer01:
+      sql_db: "sqlite+aiosqlite:///./data/aaf.db"
+      vector_db: "./data/chroma/"
+      graph_enabled: true
+
+    layer02:
+      # Сенсоры теперь получают события через webhook от bot_manager
+      webhook_handler: true
+      # Настройка отправки команд обратно в bot_manager
+      bot_manager:
+        url: ""  # https://bot-manager.vercel.app
+        api_key_env: "BOT_MANAGER_API_KEY"
+
+    layer03:
+      llm:
+        provider: "qwen"
+        model: "qwen-max"
+        max_tokens: 4096
+      react:
+        max_iterations: 10
+        timeout: 300
+
+    layer04:
+      docker:
+        enabled: false
+        image: "python:3.11-slim"
+        timeout: 30
+        memory_limit: "512m"
+
+  event_bus:
+    max_queue_size: 1000
+    default_timeout: 30

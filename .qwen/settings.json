@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir *)",
+      "Bash(mv *)",
+      "Bash(ln *)",
+      "Bash(rm *)",
+      "Bash(tree *)",
+      "Bash(pip3 install *)",
+      "Bash(python3 *)",
+      "Bash(sleep *)",
+      "Bash(curl *)",
+      "Bash(kill *)"
+    ]
+  },
+  "$version": 3
+}
